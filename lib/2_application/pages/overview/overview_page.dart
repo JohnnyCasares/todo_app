@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_app/1_domain/use_cases/load_todo_collections.dart';
 import 'package:todo_app/2_application/core/navigation/destinations.dart';
 import 'package:todo_app/2_application/core/widgets/adaptive_pane_layout.dart';
 import 'package:todo_app/2_application/pages/detail/todo_detail_page.dart';
@@ -15,14 +14,8 @@ class OverviewPageProvider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ToDoOverviewCubit(
-        loadToDoCollections: LoadToDoCollections(
-          toDoRepository: RepositoryProvider.of(context),
-        ),
-      )..readToDoCollections(),
-      child: const OverviewPage(),
-    );
+    // ToDoOverviewCubit is provided in BasicApp, above HomePage.
+    return const OverviewPage();
   }
 }
 
